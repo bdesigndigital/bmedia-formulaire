@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer votre site — BDesign</title>
+<meta name="description" content="Remplissez ce formulaire pour démarrer la création de votre site vitrine restaurant avec BDesign.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F0F0F;
+  --bg2: #181818;
+  --bg3: #222;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --text: #F0EDEA;
+  --muted: #888;
+  --gold: #C8884A;
+  --ok: #4CAF50;
+  --r: 10px;
+  --f: 'Inter', sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f);
+  font-size: 14px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: 16px; font-weight: 600; color: var(--gold); letter-spacing: .06em; }
+.logo span { color: var(--text); font-weight: 300; }
+
+/* ── PROGRESS ── */
+.progress-wrap { background: var(--bg2); padding: .6rem 2rem; border-bottom: 1px solid var(--border); }
+.progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width .4s ease; }
+.progress-steps { display: flex; justify-content: space-between; margin-top: .5rem; }
+.pstep { font-size: 10px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; transition: color .3s; }
+.pstep.active { color: var(--gold); font-weight: 500; }
+.pstep.done { color: var(--ok); }
+
+/* ── MAIN ── */
+.main { max-width: 680px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* ── STEP HERO ── */
+.step-hero { text-align: center; padding: 2rem 1rem 1.5rem; }
+.step-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(200,136,74,.12); color: var(--gold);
+  border: 1px solid rgba(200,136,74,.3); border-radius: 100px;
+  padding: 4px 14px; font-size: 11px; margin-bottom: 1rem;
+}
+.step-hero h1 { font-size: 22px; font-weight: 500; margin-bottom: .5rem; }
+.step-hero p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── CARD ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.card-title {
+  font-size: 12px; font-weight: 600; color: var(--gold);
+  letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px;
+}
+.card-title::before {
+  content: ''; display: block; width: 3px; height: 14px;
+  background: var(--gold); border-radius: 2px;
+}
+
+/* ── FIELDS ── */
+.fg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ff { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.field input, .field textarea, .field select {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--f); font-size: 13px;
+  padding: 10px 13px; border-radius: 7px; outline: none;
+  transition: border-color .2s; width: 100%;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--gold); }
+.field textarea { resize: vertical; min-height: 80px; }
+.field-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── BUTTONS ── */
+.btn-row { display: flex; gap: 10px; margin-top: 1.5rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 22px; border-radius: 7px;
+  font-family: var(--f); font-size: 13px; font-weight: 500;
+  cursor: pointer; border: none; transition: all .2s;
+}
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-gold:hover { opacity: .88; }
+.btn-outline {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border2);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── SUCCESS ── */
+.success-card {
+  text-align: center; padding: 2.5rem 1.5rem;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); margin-bottom: 1rem;
+}
+.success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.success-card h2 { font-size: 20px; font-weight: 500; margin-bottom: .8rem; }
+.success-card p { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+.success-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ── RECAP ── */
+.recap-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.recap-item:last-child { border-bottom: none; }
+.recap-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+.recap-val { font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+
+/* ── STEPS (hidden) ── */
+.step { display: none; }
+.step.active { display: block; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 1.5rem;
+  font-size: 11px; color: rgba(136,136,136,.5);
+  border-top: 1px solid var(--border); margin-top: 2rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 580px) {
+  .fg { grid-template-columns: 1fr; }
+  .header { padding: .8rem 1rem; }
+  .main { padding: 1.5rem 1rem 3rem; }
+  .progress-steps { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">B<span>Design</span></div>
+  
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-bar">
+    <div class="progress-fill" id="prog" style="width:20%"></div>
+  </div>
+  <div class="progress-steps">
+    <span class="pstep active" id="ps1">Votre restaurant</span>
+    <span class="pstep" id="ps2">Votre histoire</span>
+    <span class="pstep" id="ps3">Votre carte</span>
+    <span class="pstep" id="ps4">Photos & style</span>
+    <span class="pstep" id="ps5">Envoi</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ── ÉTAPE 1 ── -->
+  <div class="step active" id="s1">
+    <div class="step-hero">
+      <div class="step-badge">✦ Étape 1 sur 4</div>
+      <h1>Votre restaurant</h1>
+      <p>Les informations de base qui apparaîtront sur votre site.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Informations principales</div>
+      <div class="fg">
+        <div class="field ff">
+          <label>Nom de votre restaurant *</label>
+          <input type="text" id="c-name" placeholder="Le nom tel qu'il apparaîtra sur votre site">
+        </div>
+        <div class="field ff">
+          <label>Accroche ou slogan</label>
+          <input type="text" id="c-slogan" placeholder="Une phrase qui résume votre restaurant">
+        </div>
+        <div class="field ff">
+          <label>Adresse complète *</label>
+          <input type="text" id="c-adresse" placeholder="Numéro, rue, code postal, ville">
+        </div>
+        <div class="field">
+          <label>Téléphone *</label>
+          <input type="tel" id="c-tel" placeholder="Votre numéro de téléphone">
+        </div>
+        <div class="field">
+          <label>Email de contact</label>
+          <input type="email" id="c-email" placeholder="Votre email visible sur le site">
+        </div>
+        <div class="field">
+          <label>Instagram</label>
+          <input type="text" id="c-insta" placeholder="Votre nom de compte (sans @)">
+        </div>
+        <div class="field">
+          <label>TikTok</label>
+          <input type="text" id="c-tiktok" placeholder="Votre compte TikTok (sans @)">
+        </div>
+        <div class="field">
+          <label>Facebook</label>
+          <input type="text" id="c-facebook" placeholder="Nom de votre page Facebook">
+        </div>
+        <div class="field">
+          <label>Snapchat</label>
+          <input type="text" id="c-snapchat" placeholder="Votre compte Snapchat (sans @)">
+        </div>
+        <div class="field">
+          <label>Type de cuisine</label>
+          <input type="text" id="c-cuisine" placeholder="Ex: cuisine italienne, pizzeria, burger...">
+        </div>
+        <div class="field">
+          <label>Horaires en quelques mots</label>
+          <input type="text" id="c-horaires" placeholder="Ex: ouvert du mardi au dimanche, midi et soir">
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="goStep(2)">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 2 ── -->
+  <div class="step" id="s2">
+    <div class="step-hero">
+      <div class="step-badge">✦ Étape 2 sur 4</div>
+      <h1>Votre histoire</h1>
+      <p>Ce qui rend votre restaurant unique et mémorable.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">L'histoire de votre restaurant</div>
+      <div class="fg">
+        <div class="field ff">
+          <label>Depuis quand êtes-vous ouvert ?</label>
+          <input type="text" id="c-annee" placeholder="Ex: depuis 2015, ouvert en mars 2019...">
+        </div>
+        <div class="field ff">
+          <label>Racontez l'histoire de votre restaurant *</label>
+          <textarea id="c-histoire" rows="5" placeholder="Qui a fondé le restaurant ? D'où vient votre passion ? Quelle est votre philosophie ?"></textarea>
+        </div>
+        <div class="field ff">
+          <label>Vos points forts, ce qui vous différencie</label>
+          <textarea id="c-unique" rows="3" placeholder="Ex: produits locaux, four à bois, cave à vins, terrasse, accueil familial..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goStep(1)">← Retour</button>
+      <button class="btn btn-gold" onclick="goStep(3)">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 3 ── -->
+  <div class="step" id="s3">
+    <div class="step-hero">
+      <div class="step-badge">✦ Étape 3 sur 4</div>
+      <h1>Votre carte</h1>
+      <p>Vos catégories et plats emblématiques.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">La carte</div>
+      <div class="fg">
+        <div class="field ff">
+          <label>Quelles catégories composent votre carte ?</label>
+          <input type="text" id="c-cats" placeholder="Ex: Entrées, Plats, Desserts, Boissons, Formules...">
+        </div>
+        <div class="field ff">
+          <label>Listez vos plats emblématiques (nom + prix)</label>
+          <textarea id="c-plats" rows="7" placeholder="Un plat par ligne&#10;Ex:&#10;Salade César — 12€&#10;Entrecôte grillée — 22€&#10;Tiramisu maison — 7€"></textarea>
+          <span class="field-hint">Ces plats seront ajoutés à votre site. Vous pourrez en ajouter d'autres lors de notre échange.</span>
+        </div>
+        <div class="field ff">
+          <label>Options alimentaires disponibles</label>
+          <select id="c-vege">
+            <option>Oui, plusieurs plats végétariens</option>
+            <option>Oui, végétariens et options vegan</option>
+            <option>Quelques options végétariennes</option>
+            <option>Non, pas d'option végétarienne</option>
+          </select>
+        </div>
+        <div class="field ff">
+          <label>Proposez-vous des formules / menus ?</label>
+          <input type="text" id="c-formules" placeholder="Ex: Menu déjeuner 15€, Formule 3 plats 28€...">
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goStep(2)">← Retour</button>
+      <button class="btn btn-gold" onclick="goStep(4)">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 4 ── -->
+  <div class="step" id="s4">
+    <div class="step-hero">
+      <div class="step-badge">✦ Étape 4 sur 4</div>
+      <h1>Photos & style</h1>
+      <p>Pour que votre site soit à votre image.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Photos</div>
+      <div class="fg">
+        <div class="field ff">
+          <label>Avez-vous des photos de qualité de votre restaurant ?</label>
+          <select id="c-photos-dispo">
+            <option>Oui, photos professionnelles</option>
+            <option>Oui, photos faites par moi (smartphone)</option>
+            <option>Non, j'ai besoin d'aide</option>
+          </select>
+        </div>
+        <div class="field ff">
+          <label>Comment nous envoyer vos photos ?</label>
+          <input type="text" id="c-photos-envoi" placeholder="WeTransfer, Google Drive, WhatsApp, email...">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Style du site</div>
+      <div class="fg">
+        <div class="field ff">
+          <label>Ambiance souhaitée pour le site</label>
+          <select id="c-style">
+            <option>Élégant et raffiné</option>
+            <option>Chaleureux et convivial</option>
+            <option>Moderne et épuré</option>
+            <option>Rustique et authentique</option>
+            <option>Festif et coloré</option>
+            <option>Professionnel et sobre</option>
+          </select>
+        </div>
+        <div class="field ff">
+          <label>Couleurs de votre enseigne / logo</label>
+          <input type="text" id="c-couleurs" placeholder="Ex: rouge et blanc, vert et doré, bleu marine...">
+        </div>
+        <div class="field ff">
+          <label>Avez-vous un logo ?</label>
+          <input type="text" id="c-logo" placeholder="Ex: PNG sur fond blanc, fichier AI, pas encore de logo...">
+        </div>
+        <div class="field ff">
+          <label>Informations complémentaires (facultatif)</label>
+          <textarea id="c-notes" rows="3" placeholder="Tout ce qui pourrait nous aider : style de cuisine, ambiance du lieu, clientèle cible..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goStep(3)">← Retour</button>
+      <button class="btn btn-gold" onclick="goStep(5)">Terminer →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 5 — CONFIRMATION ── -->
+  <div class="step" id="s5">
+    <div class="success-card">
+      <div class="success-icon">✅</div>
+      <h2>Merci, c'est parfait !</h2>
+      <p>
+        Vos informations ont bien été enregistrées.<br>
+        <strong>Téléchargez votre fiche ci-dessous</strong> et envoyez-la à BDesign<br>
+        par WhatsApp ou email pour démarrer la création de votre site.
+      </p>
+      <div class="success-btns">
+        <button class="btn btn-gold" onclick="exportFiche()">⬇ Télécharger ma fiche (.txt)</button>
+        <button class="btn btn-outline" onclick="copyFiche()">📋 Copier</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Votre récapitulatif</div>
+      <div id="recap-content"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goStep(4)">← Modifier</button>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+
+<div class="footer">
+  Formulaire confidentiel — vos données ne sont pas envoyées sur Internet<br>
+  Créé par <strong style="color:var(--gold)">BDesign</strong>
+</div>
+
+<script>
+const STEPS = 5;
+const PROG = [20, 40, 60, 80, 100];
+
+function goStep(n) {
+  // Validation step 1
+  if(n > 1 && document.getElementById('s1').classList.contains('active')) {
+    const name = document.getElementById('c-name').value.trim();
+    const adresse = document.getElementById('c-adresse').value.trim();
+    const tel = document.getElementById('c-tel').value.trim();
+    if(!name || !adresse || !tel) {
+      alert('Merci de remplir au minimum le nom, l\'adresse et le téléphone.');
+      return;
+    }
+  }
+
+  // Hide all steps
+  for(let i = 1; i <= STEPS; i++) {
+    document.getElementById('s'+i).classList.remove('active');
+    const ps = document.getElementById('ps'+i);
+    if(ps) {
+      ps.classList.remove('active', 'done');
+      if(i < n) ps.classList.add('done');
+      else if(i === n) ps.classList.add('active');
+    }
+  }
+
+  // Show target step
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('prog').style.width = PROG[n-1] + '%';
+
+  // Build recap when reaching step 5
+  if(n === 5) buildRecap();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function g(id) {
+  return document.getElementById(id)?.value?.trim() || '';
+}
+
+function getData() {
+  return [
+    { l: 'Nom du restaurant',      v: g('c-name') },
+    { l: 'Slogan',                 v: g('c-slogan') },
+    { l: 'Adresse',                v: g('c-adresse') },
+    { l: 'Téléphone',              v: g('c-tel') },
+    { l: 'Email',                  v: g('c-email') },
+    { l: 'Instagram',              v: g('c-insta') },
+    { l: 'TikTok',                 v: g('c-tiktok') },
+    { l: 'Facebook',               v: g('c-facebook') },
+    { l: 'Snapchat',               v: g('c-snapchat') },
+    { l: 'Type de cuisine',        v: g('c-cuisine') },
+    { l: 'Horaires',               v: g('c-horaires') },
+    { l: 'Depuis',                 v: g('c-annee') },
+    { l: 'Histoire',               v: g('c-histoire') },
+    { l: 'Points forts',           v: g('c-unique') },
+    { l: 'Catégories carte',       v: g('c-cats') },
+    { l: 'Plats emblématiques',    v: g('c-plats') },
+    { l: 'Formules / menus',       v: g('c-formules') },
+    { l: 'Options végétariennes',  v: g('c-vege') },
+    { l: 'Photos disponibles',     v: g('c-photos-dispo') },
+    { l: 'Envoi photos',           v: g('c-photos-envoi') },
+    { l: 'Style souhaité',         v: g('c-style') },
+    { l: 'Couleurs enseigne',      v: g('c-couleurs') },
+    { l: 'Logo',                   v: g('c-logo') },
+    { l: 'Notes complémentaires',  v: g('c-notes') },
+  ].filter(f => f.v);
+}
+
+function buildRecap() {
+  const data = getData();
+  document.getElementById('recap-content').innerHTML = data.map(f => `
+    <div class="recap-item">
+      <div class="recap-lbl">${f.l}</div>
+      <div class="recap-val">${f.v}</div>
+    </div>
+  `).join('');
+}
+
+function exportFiche() {
+  const data = getData();
+  const name = g('c-name') || 'restaurant';
+  const lines = [
+    '=== FICHE CLIENT — BMEDIA ===',
+    `Date : ${new Date().toLocaleDateString('fr-FR')}`,
+    '',
+    ...data.map(f => `${f.l} :\n${f.v}`),
+    '',
+    '─────────────────────────────',
+    'Envoyez ce fichier à BDesign pour démarrer votre site.',
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bdesign-fiche-${name.toLowerCase().replace(/\s+/g, '-')}.txt`;
+  a.click();
+}
+
+function copyFiche() {
+  const data = getData();
+  const lines = data.map(f => `${f.l} : ${f.v}`).join('\n');
+  navigator.clipboard.writeText(lines).then(() => {
+    const btn = event.target;
+    btn.textContent = '✓ Copié !';
+    setTimeout(() => btn.textContent = '📋 Copier', 2000);
+  });
+}
+</script>
+</body>
+</html>
